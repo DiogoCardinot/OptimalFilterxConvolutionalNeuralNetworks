@@ -774,14 +774,19 @@ def PlotHistrogramas1(zoom, box, cnn=None, cnn8=None):
         for cnn_type in unique_cnns:
             if cnn_type == r"$\hat{A}_{CNN-3}$":
                 color = "#B0B0B0"
+                linestyle = '-'
+
             elif cnn_type == r'$\hat{A}_{CNN-5}$': 
                 color = "#1A1A1A"
+                linestyle = '-'
+
 
             if cnn8:
                 if cnn_type == r'$\hat{A}_{CNN-8}$':
                     color = cnn8_color
+                    linestyle = '-.'
 
-            handles.append(plt.Line2D([0], [0], color=color, linewidth=2))
+            handles.append(plt.Line2D([0], [0], color=color, linewidth=2, linestyle=linestyle))
             labels.append(cnn_type)
         
         cnn_estimated_types = [r'$\tau_{CNN-3}$', r'$\tau_{CNN-5}$']
@@ -791,19 +796,23 @@ def PlotHistrogramas1(zoom, box, cnn=None, cnn8=None):
         for cnn_type in unique_estimated_cnns:
             if cnn_type == r'$\tau_{CNN-3}$':
                 color = "darkorange"
+                linestyle='-'
             elif cnn_type ==  r'$\tau_{CNN-5}$': 
                 color = "deepskyblue"
+                linestyle='-'
             if cnn8:
                 if cnn_type ==  r'$\tau_{CNN-8}$':
                     color = cnn8_estimated_color
-                
+                    linestyle='-.'                
         
-            handles.append(plt.Line2D([0], [0], color=color, linewidth=2))
+            handles.append(plt.Line2D([0], [0], color=color, linewidth=2, linestyle=linestyle))
             labels.append(cnn_type)
     else:
         cnn_types = [r'$\hat{A}_{CNN-3}$', r'$\hat{A}_{CNN-5}$']
         if cnn8:
             cnn_types.append(r'$\hat{A}_{CNN-8}$')
+            handles.append(plt.Line2D([0], [0], color=color, linewidth=2, linestyle='-.'))
+
         unique_cnns = list(set(cnn_types))
         for cnn_type in unique_cnns:
             if cnn_type == r"$\hat{A}_{CNN-3}$":

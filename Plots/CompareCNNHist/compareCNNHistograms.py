@@ -97,7 +97,7 @@ def PlotHistrogramasAmpitude():
         handles.append(plt.Line2D([0], [0], color=color, linewidth=2))
         labels.append(cnn_type)
 
-    handles.append(plt.Line2D([0], [0], color=cnn8_color, linewidth=2))
+    handles.append(plt.Line2D([0], [0], color=cnn8_color, linewidth=2, linestyle='-.'))
     labels.append('CNN-8')
 
     fig.legend(
@@ -461,8 +461,8 @@ def PlotDispersions1():
     plt.subplots_adjust(hspace=0.5)
     plt.show()
 
-PlotHistrogramasAmpitude()
-PlotHistrogramasPhase()
+# PlotHistrogramasAmpitude()
+# PlotHistrogramasPhase()
 # PlotErros()
 # PlotDispersions()
 # PlotDispersions1()
